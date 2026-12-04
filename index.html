@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영종 매거진 | YEONGJONG MAGAZINE</title>
+  <meta name="description" content="영종을 읽다, 영종을 생각하다. 조국혁신당 인천광역시당 영종지역위원회 온라인 소식지" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --cobalt: #004098;
+      --true: #0073CF;
+      --deep: #06275E;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --text: #191f28;
+      --text-sub: #4e5968;
+      --text-muted: #8b95a1;
+      --border: #e5e8eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .brand-bar {
+      display: flex;
+      height: 6px;
+      width: 100%;
+    }
+    .brand-bar span:nth-child(1) { flex: 1; background: var(--cobalt); }
+    .brand-bar span:nth-child(2) { flex: 1; background: var(--true); }
+    .brand-bar span:nth-child(3) { flex: 1; background: var(--deep); }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 20px 24px;
+    }
+    .committee-name {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cobalt);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      text-decoration: none;
+    }
+    .logo-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mag-logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--deep);
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .mag-logo span {
+      color: var(--true);
+    }
+    .mag-slogan {
+      font-size: 14px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--true);
+      color: var(--true);
+    }
+    .tab-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .article-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      list-style: none;
+      overflow: hidden;
+    }
+    .article-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .article-item:last-child {
+      border-bottom: none;
+    }
+    .article-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.15s ease;
+    }
+    .article-link:hover {
+      background-color: #f2f6fc;
+    }
+    .article-meta-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .article-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--true);
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .article-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .reader-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+    }
+    .reader-cat {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--true);
+      margin-bottom: 8px;
+    }
+    .reader-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .reader-info {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .reader-body {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #222222;
+    }
+    .reader-body p {
+      margin-bottom: 18px;
+    }
+    .reader-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    footer {
+      background: var(--deep);
+      color: #cbd5e1;
+      padding: 40px 20px 48px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .footer-info {
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: #94a3b8;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .footer-links a {
+      display: inline-block;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .footer-links a.highlight {
+      background: var(--true);
+    }
+    .footer-note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    .copyright {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+      .article-link { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .reader-card { padding: 24px 18px; }
+      .reader-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="brand-bar"><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="committee-name">조국혁신당 인천광역시당 영종지역위원회</a>
+      <div class="logo-row">
+        <a href="#" class="mag-logo">YEONGJONG <span>MAGAZINE</span></a>
+        <p class="mag-slogan">영종을 읽다, 영종을 생각하다.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">YEONGJONG MAGAZINE</div>
+      <div class="footer-info" id="footer-info"></div>
+      <div class="footer-links" id="footer-links"></div>
+      <p class="footer-note">※ 영종당원단톡방 참여코드는 지역위원회 관리자에게 문의해 주세요.</p>
+      <p class="copyright">© 조국혁신당 인천광역시당 영종지역위원회</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       [1] 기본 정보 설정 (영종지역위원회 정보에 맞게 수정하세요)
+       ===================================================================== */
+    const SITE_CONFIG = {
+      publisher: "홍길동 지역위원장",
+      contactUrl: "mailto:incheon@rebuildingk.kr",
+      joinUrl: "https://rebuildingkoreaparty.kr/",
+      chatUrl: "https://open.kakao.com/"
+    };
+
+    /* =====================================================================
+       [2] 위원장 인사말 (하단 '위원장 인사말' 클릭 시 표시됩니다)
+       ===================================================================== */
+    const GREETING = {
+      category: "위원장 인사말",
+      title: "영종의 내일을 바꾸는 힘, 당원 동지 여러분과 함께합니다",
+      date: "2026-12-04",
+      author: SITE_CONFIG.publisher,
+      paragraphs: [
+        "존경하는 영종 주민 여러분, 그리고 사랑하는 조국혁신당 당원 동지 여러분 반갑습니다.",
+        "대한민국의 관문인 영종국제도시는 무한한 잠재력을 품고 있지만, 교통과 의료·교육 인프라 등 주민의 삶과 직결된 과제가 여전히 산적해 있습니다.",
+        "영종 매거진은 우리 지역의 생생한 현안과 생활 정책, 그리고 조국혁신당의 걸음을 당원 동지들과 투명하게 나누기 위해 창간되었습니다.",
+        "지역위원회의 주인은 바로 당원입니다. 가장 앞장서서 영종 주민의 목소리를 대변하고 실질적인 변화를 만들어 가겠습니다."
+      ]
+    };
+
+    /* =====================================================================
+       [3] 매거진 기사 목록 (새 기사를 올릴 때 맨 위에 항목을 추가하세요)
+       ===================================================================== */
+    const ARTICLES = [
+      {
+        id: "post-1",
+        category: "위원장 칼럼",
+        title: "지역위원회의 주인은 당원입니다",
+        date: "2026-12-04",
+        author: SITE_CONFIG.publisher,
+        paragraphs: [
+          "정당의 뿌리는 지역에 있고, 지역위원회를 움직이는 원동력은 당원 한 분 한 분의 참여입니다.",
+          "영종지역위원회는 일방적인 공지 전달을 넘어, 영종 주민과 당원이 함께 지역 의제를 발굴하고 정책으로 연결하는 열린 플랫폼이 되겠습니다."
+        ]
+      },
+      {
+        id: "post-2",
+        category: "지역현안·정책",
+        title: "영종국제도시 대중교통 및 생활 인프라 개선 과제 점검",
+        date: "2026-12-04",
+        author: "영종지역위원회 정책팀",
+        paragraphs: [
+          "영종 주민들의 출퇴근 시간 단축과 광역교통망 확충은 더 이상 미룰 수 없는 핵심 민생 과제입니다.",
+          "영종지역위원회는 주민 간담회를 통해 수렴한 교통·의료 현안을 인천광역시당 및 중앙당 정책위원회와 긴밀히 연계해 해결책을 모색하고 있습니다."
+        ]
+      },
+      {
+        id: "post-3",
+        category: "시당·중앙당 소식",
+        title: "조국혁신당 인천광역시당, 민생 현장 소통 행보 강화",
+        date: "2026-12-04",
+        author: "조국혁신당 인천광역시당",
+        paragraphs: [
+          "조국혁신당 인천광역시당이 인천 11개 군·구 현장에서 시민의 삶을 바꾸는 지역 밀착형 정당 활동을 본격화합니다.",
+          "영종지역위원회 역시 시당과 발맞춰 지역 현안 해결과 당원 역량 강화에 앞장서겠습니다."
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       [4] 화면 렌더링 로직 (이 아래는 수정하지 않으셔도 됩니다)
+       ===================================================================== */
+    let currentCategory = "전체";
+
+    function renderFooter() {
+      document.getElementById("footer-info").innerHTML = `
+        발행 | 조국혁신당 인천광역시당 영종지역위원회<br>
+        발행인 | ${SITE_CONFIG.publisher}
+      `;
+      document.getElementById("footer-links").innerHTML = `
+        <a href="#greeting">위원장 인사말</a>
+        <a href="${SITE_CONFIG.contactUrl}" target="_blank">관리자에게 연락하기</a>
+        <a href="${SITE_CONFIG.joinUrl}" target="_blank" class="highlight">당원가입</a>
+        <a href="${SITE_CONFIG.chatUrl}" target="_blank">영종당원단톡방</a>
+      `;
+    }
+
+    function renderList() {
+      const app = document.getElementById("app");
+      const categories = ["전체", ...new Set(ARTICLES.map(a => a.category))];
+      const filtered = currentCategory === "전체"
+        ? ARTICLES
+        : ARTICLES.filter(a => a.category === currentCategory);
+
+      app.innerHTML = `
+        <div class="section-head">
+          <h1 class="section-title">영종 매거진</h1>
+          <p class="section-desc">영종 지역뉴스와 생활정책, 혁신당 소식, 위원장 칼럼</p>
+        </div>
+        <div class="category-tabs">
+          ${categories.map(cat => `
+            <button class="tab-btn ${cat === currentCategory ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+          `).join("")}
+        </div>
+        <ul class="article-list">
+          ${filtered.map(item => `
+            <li class="article-item">
+              <a href="#${item.id}" class="article-link">
+                <div class="article-meta-left">
+                  <span class="article-cat">${item.category}</span>
+                  <span class="article-title">${item.title}</span>
+                </div>
+                <span class="article-date">${item.date}</span>
+              </a>
+            </li>
+          `).join("")}
+        </ul>
+      `;
+    }
+
+    function renderArticle(article) {
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <article class="reader-card">
+          <span class="reader-cat">${article.category}</span>
+          <h1 class="reader-title">${article.title}</h1>
+          <div class="reader-info">${article.date} · ${article.author}</div>
+          <div class="reader-body">
+            ${article.paragraphs.map(p => `<p>${p}</p>`).join("")}
+          </div>
+          <div class="reader-actions">
+            <a href="#" class="btn">← 목록으로</a>
+            <button class="btn btn-primary" onclick="copyCurrentUrl()">기사 링크 복사</button>
+          </div>
+        </article>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderList();
+    }
+
+    function copyCurrentUrl() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("기사 링크가 복사되었습니다. 당원 단톡방에 붙여넣기 해주세요!");
+      });
+    }
+
+    function router() {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "greeting") {
+        renderArticle(GREETING);
+        return;
+      }
+      const found = ARTICLES.find(a => a.id === hash);
+      if (found) {
+        renderArticle(found);
+      } else {
+        renderList();
+      }
+    }
+
+    renderFooter();
+    window.addEventListener("hashchange", router);
+    router();
+  </script>
+</body>
+</html>
